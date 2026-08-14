@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Yuvraj Singh — Industrial Engineering</title>
+<meta name="description" content="Yuvraj Singh — Industrial Engineering, Purdue University. Purdue Baja Racing, Steering & Brakes. Summer research at the match Institute, Hannover, Germany." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F3F0E6;
+    --paper-line: #d9d4c2;
+    --blue-deep: #0E2A47;
+    --blue-mid: #1C4A76;
+    --blue-line: rgba(28,74,118,0.16);
+    --gold: #CFB991;
+    --gold-dark: #9C7A34;
+    --racing: #C1440E;
+    --ink: #14202b;
+    --ink-soft: #4a5a68;
+    --white: #fbfaf5;
+
+    --display: 'Space Grotesk', 'Inter', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--gold); color:var(--blue-deep);}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--racing);
+    outline-offset:3px;
+  }
+
+  /* ---------- blueprint grid backdrop ---------- */
+  .grid-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--blue-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--blue-line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity:0.3;
+  }
+
+  .crosshair{
+    position:absolute;
+    width:16px;
+    height:16px;
+    pointer-events:none;
+    opacity:0.3;
+  }
+  .crosshair::before, .crosshair::after{
+    content:"";
+    position:absolute;
+    background:var(--blue-mid);
+  }
+  .crosshair::before{ width:16px; height:1px; top:7.5px; left:0;}
+  .crosshair::after{ width:1px; height:16px; left:7.5px; top:0;}
+  .crosshair.tl{top:-8px; left:-8px;}
+  .crosshair.tr{top:-8px; right:-8px;}
+  .crosshair.bl{bottom:-8px; left:-8px;}
+  .crosshair.br{bottom:-8px; right:-8px;}
+
+  .section-frame{
+    position:relative;
+  }
+
+  /* ---------- shared layout ---------- */
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue-mid);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--racing);
+    display:inline-block;
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(14,42,71,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,0.14);
+  }
+  .nav-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--white);
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .nav-mark span{ color:rgba(251,250,245,0.55); }
+  .nav-mark b{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0;
+    color:var(--gold);
+  }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:rgba(251,250,245,0.68);
+    position:relative;
+    padding-bottom:2px;
+  }
+  .nav-links a:hover{color:var(--gold);}
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* ---------- hero (blueprint sheet) ---------- */
+  .hero{
+    position:relative;
+    z-index:1;
+    padding:120px 0 96px;
+    background:var(--blue-deep);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px);
+    background-size:42px 42px;
+    border-bottom:2px solid var(--gold-dark);
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative;}
+  .hero .crosshair::before, .hero .crosshair::after{background:rgba(255,255,255,0.5);}
+
+  .hero-kicker{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:22px;
+  }
+
+  h1.name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(48px, 8vw, 96px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    color:var(--white);
+    max-width:14ch;
+  }
+
+  .hero-tagline{
+    height:20px;
+    overflow:hidden;
+    margin-top:18px;
+  }
+  .hero-tagline .tagline-text{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:13.5px;
+    letter-spacing:0.04em;
+    color:var(--gold);
+    transition:transform 0.3s ease, opacity 0.3s ease;
+    transform:translateY(0);
+    opacity:1;
+  }
+  .hero-tagline .tagline-text::before{
+    content:"// ";
+    opacity:0.55;
+  }
+  .hero-tagline .tagline-text.swap{
+    transform:translateY(-8px);
+    opacity:0;
+  }
+
+  .hero-role{
+    font-family:var(--mono);
+    font-size:clamp(14px,2vw,18px);
+    color:rgba(251,250,245,0.78);
+    margin-top:26px;
+    max-width:46ch;
+    line-height:1.6;
+  }
+  .hero-role .hl{color:var(--gold); font-weight:600;}
+
+  .hero-tape{
+    margin-top:56px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid rgba(255,255,255,0.2);
+    border-bottom:1px solid rgba(255,255,255,0.2);
+  }
+  .tape-item{
+    flex:1 1 200px;
+    padding:18px 22px;
+    border-right:1px solid rgba(255,255,255,0.2);
+  }
+  .tape-item:last-child{border-right:none;}
+  .tape-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(251,250,245,0.55);
+    margin-bottom:6px;
+  }
+  .tape-value{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15.5px;
+    color:var(--white);
+  }
+  .tape-value a{text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.3);}
+  .tape-value a:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* ---------- generic section ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding:88px 0;
+    border-bottom:1px solid var(--paper-line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .section-title{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(28px,4vw,40px);
+    color:var(--blue-deep);
+    letter-spacing:-0.01em;
+    margin-top:10px;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:56px;
+  }
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+  .about-copy p{
+    font-size:16.5px;
+    color:var(--ink);
+    margin-bottom:18px;
+    max-width:58ch;
+  }
+  .about-copy p .accent{color:var(--racing); font-weight:600;}
+
+  .spec-card{
+    border:1px solid var(--paper-line);
+    background:var(--white);
+    padding:26px 26px 22px;
+    position:relative;
+  }
+  .spec-card h3{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--paper-line);
+    font-size:13.5px;
+  }
+  .spec-row:last-child{border-bottom:none;}
+  .spec-k{color:var(--ink-soft); font-family:var(--mono); font-size:12px;}
+  .spec-v{color:var(--blue-deep); font-weight:600; text-align:right;}
+
+  /* ---------- experience ---------- */
+  .exp-item{
+    display:grid;
+    grid-template-columns: 200px 1fr;
+    gap:36px;
+    padding:34px 0;
+    border-top:1px solid var(--paper-line);
+  }
+  .exp-item:first-child{border-top:none;}
+  @media (max-width:720px){
+    .exp-item{grid-template-columns:1fr; gap:12px;}
+  }
+  .exp-meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .exp-meta .loc{
+    display:block;
+    margin-top:6px;
+    color:var(--blue-mid);
+    font-weight:600;
+  }
+  .exp-flag{
+    display:inline-block;
+    margin-top:12px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--racing);
+    border:1px solid var(--racing);
+    padding:3px 8px;
+  }
+  .exp-body h3{
+    font-family:var(--display);
+    font-size:22px;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:4px;
+  }
+  .exp-org{
+    font-family:var(--body);
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+  }
+  .exp-body p{
+    font-size:15.5px;
+    max-width:62ch;
+    color:var(--ink);
+    margin-bottom:10px;
+  }
+  .exp-body ul{
+    margin:14px 0 0 0;
+    padding:0;
+    list-style:none;
+  }
+  .exp-body li{
+    position:relative;
+    padding-left:20px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+    max-width:58ch;
+  }
+  .exp-body li::before{
+    content:"▸";
+    position:absolute;
+    left:0;
+    color:var(--racing);
+  }
+
+  .note{
+    margin-top:18px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    border-left:2px solid var(--gold-dark);
+    padding:8px 0 8px 14px;
+    max-width:56ch;
+    font-style:normal;
+  }
+
+  /* ---------- stack ---------- */
+  .stack-wrap{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:12.5px;
+    padding:8px 14px;
+    border:1px solid var(--blue-line);
+    color:var(--blue-deep);
+    background:var(--white);
+  }
+  .chip.gold{border-color:var(--gold-dark); color:var(--gold-dark);}
+  .chip.learning{border-style:dashed; color:var(--ink-soft);}
+  .chip.learning::after{content:" — learning"; opacity:0.65; font-style:italic;}
+
+  .stack-icon-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .stack-icon-tile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    width:78px;
+    padding:12px 6px 10px;
+    border:1px solid var(--blue-line);
+    background:var(--white);
+    color:var(--blue-deep);
+  }
+  .stack-icon-tile svg{ width:22px; height:22px; }
+  .stack-icon-tile span,
+  .stack-icon-tile-mono{
+    font-family:var(--mono);
+    font-size:10px;
+    line-height:1.25;
+    text-align:center;
+    color:var(--ink);
+  }
+  .stack-icon-tile.learning{ border-style:dashed; }
+  .stack-icon-tile.learning svg{ opacity:0.6; }
+  .stack-icon-tile.learning span{ color:var(--ink-soft); }
+  .stack-icon-tile.learning::after{
+    content:"learning";
+    font-family:var(--mono);
+    font-size:8px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+  }
+
+  .stack-cats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:28px;
+    margin-top:32px;
+  }
+  .stack-cat h4{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+
+  /* ---------- projects ---------- */
+  .project-card{
+    border:1px solid var(--blue-deep);
+    background:var(--white);
+  }
+  .project-head{
+    all:unset;
+    box-sizing:border-box;
+    display:block;
+    width:100%;
+    cursor:pointer;
+    padding:30px 32px 26px;
+    border-bottom:1px solid var(--blue-line);
+  }
+  .project-card.open .project-head{
+    border-bottom-color:var(--blue-line);
+  }
+  .project-card:not(.open) .project-head{
+    border-bottom-color:transparent;
+  }
+  .project-head:focus-visible{
+    outline:2px solid var(--racing);
+    outline-offset:-2px;
+  }
+  .project-head-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .project-head h3{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(24px,3vw,30px);
+    color:var(--blue-deep);
+  }
+  .project-toggle{
+    flex-shrink:0;
+    width:34px;
+    height:34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid var(--blue-deep);
+    color:var(--blue-deep);
+    font-family:var(--mono);
+    font-size:18px;
+    line-height:1;
+    transition:transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    margin-top:2px;
+  }
+  .project-toggle::before{ content:"+"; }
+  .project-card.open .project-toggle{
+    transform:rotate(45deg);
+    background:var(--blue-deep);
+    color:var(--white);
+  }
+  .project-head .sub{
+    font-size:15px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    max-width:60ch;
+  }
+  .project-date{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.04em;
+    color:var(--blue-mid);
+    margin-top:8px;
+  }
+  .project-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+  }
+  .project-status-line{
+    margin-top:18px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--blue-mid);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .project-status-line::before{
+    content:"▸ tap to expand";
+  }
+  .project-card.open .project-status-line::before{
+    content:"▾ tap to collapse";
+  }
+
+  .project-collapse{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows 0.4s ease;
+  }
+  .project-card.open .project-collapse{
+    grid-template-rows:1fr;
+  }
+  .project-collapse-inner{
+    overflow:hidden;
+  }
+
+  .project-body{
+    padding:30px 32px 34px;
+  }
+  .project-body > p{
+    font-size:15.5px;
+    color:var(--ink);
+    max-width:68ch;
+    margin-bottom:18px;
+  }
+  .project-body ul.intro-list{
+    list-style:none;
+    margin-bottom:8px;
+  }
+  .project-body ul.intro-list li{
+    position:relative;
+    padding-left:20px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-bottom:9px;
+    max-width:64ch;
+  }
+  .project-body ul.intro-list li::before{
+    content:"▸";
+    position:absolute;
+    left:0;
+    color:var(--racing);
+  }
+
+  .subhead{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--blue-mid);
+    margin:40px 0 16px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--paper-line);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .subhead::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--paper-line);
+  }
+  .project-body > .subhead:first-of-type{margin-top:8px;}
+
+  /* platform comparison table */
+  .ptable{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  .ptable th, .ptable td{
+    text-align:left;
+    padding:10px 14px;
+    border-bottom:1px solid var(--paper-line);
+  }
+  .ptable th{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+    background:var(--paper);
+  }
+  .ptable td:first-child{
+    color:var(--blue-deep);
+    font-weight:600;
+    font-family:var(--mono);
+    font-size:12px;
+  }
+  .ptable td{color:var(--ink);}
+  .ptable-wrap{
+    overflow-x:auto;
+    border:1px solid var(--paper-line);
+  }
+
+  /* pipeline flow */
+  .pipeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    align-items:stretch;
+  }
+  .pipeline-step{
+    flex:1 1 150px;
+    background:var(--blue-deep);
+    color:var(--white);
+    padding:14px 16px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    line-height:1.5;
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+  .pipeline-step:nth-child(odd){background:var(--blue-mid);}
+  .pipeline-step:not(:last-child)::after{
+    content:"→";
+    position:absolute;
+    right:-11px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--racing);
+    background:var(--white);
+    font-size:14px;
+    width:20px;
+    height:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+    font-weight:700;
+  }
+  @media (max-width:760px){
+    .pipeline{flex-direction:column;}
+    .pipeline-step:not(:last-child)::after{
+      content:"↓";
+      right:auto; left:16px; top:auto; bottom:-11px;
+    }
+  }
+
+  /* timeline */
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1px;
+    background:var(--paper-line);
+    border:1px solid var(--paper-line);
+  }
+  @media (max-width:760px){
+    .timeline{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  .tl-item{
+    background:var(--white);
+    padding:16px 16px 18px;
+  }
+  .tl-num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--racing);
+    margin-bottom:6px;
+  }
+  .tl-item h5{
+    font-family:var(--display);
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:5px;
+    line-height:1.3;
+  }
+  .tl-item p{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.45;
+  }
+
+  /* challenges */
+  .challenge-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  @media (max-width:700px){
+    .challenge-grid{grid-template-columns:1fr;}
+  }
+  .challenge-card{
+    border:1px solid var(--paper-line);
+    padding:18px 20px;
+  }
+  .challenge-card h5{
+    font-family:var(--display);
+    font-size:15px;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:8px;
+  }
+  .challenge-card p{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+    line-height:1.5;
+  }
+  .challenge-card .fix{
+    font-size:12.5px;
+    color:var(--ink);
+  }
+  .challenge-card .fix b{
+    color:var(--racing);
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+
+  .proj-footer{
+    margin-top:34px;
+    padding-top:22px;
+    border-top:1px solid var(--paper-line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .proj-footer a{
+    font-family:var(--mono);
+    font-size:12.5px;
+    text-decoration:none;
+    color:var(--blue-deep);
+    border:1px solid var(--blue-line);
+    padding:9px 16px;
+  }
+  .proj-footer a:hover{border-color:var(--racing); color:var(--racing);}
+  .proj-footer .status{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- metric grid + insight box + code block ---------- */
+  .metric-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1px;
+    background:var(--paper-line);
+    border:1px solid var(--paper-line);
+  }
+  @media (max-width:760px){
+    .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  .metric-item{
+    background:var(--white);
+    padding:16px 16px 18px;
+  }
+  .metric-item .m-label{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+  .metric-item .m-value{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:22px;
+    color:var(--blue-deep);
+    line-height:1.1;
+  }
+  .metric-item .m-note{
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    line-height:1.4;
+  }
+  .metric-item.flag .m-value{color:var(--racing);}
+  .metric-item.flag{background:#fdf3ee;}
+
+  .insight-box{
+    border:1px solid var(--blue-deep);
+    background:var(--white);
+    padding:22px 24px;
+    margin-top:4px;
+    position:relative;
+  }
+  .insight-box .i-label{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--racing);
+    margin-bottom:10px;
+  }
+  .insight-box p{
+    font-size:14.5px;
+    color:var(--ink);
+    line-height:1.6;
+    max-width:76ch;
+    margin-bottom:10px;
+  }
+  .insight-box p:last-child{margin-bottom:0;}
+  .insight-box b{color:var(--blue-deep);}
+
+  .code-block{
+    background:var(--blue-deep);
+    color:#e8ecf1;
+    padding:18px 20px;
+    font-family:var(--mono);
+    font-size:12px;
+    line-height:1.65;
+    overflow-x:auto;
+    white-space:pre;
+  }
+  .code-block .c-comment{color:#8fa8c2;}
+  .code-block .c-str{color:var(--gold);}
+
+  .plot-figure{
+    border:1px solid var(--paper-line);
+    background:var(--white);
+    padding:8px;
+  }
+  .plot-figure img{
+    width:100%;
+    display:block;
+  }
+  .plot-cap{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    line-height:1.5;
+  }
+
+  /* ---------- proof of work ---------- */
+  .proof-grid{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .proof-grid{grid-template-columns:1fr;}
+  }
+
+  .video-card{
+    border:1px solid var(--blue-deep);
+    background:var(--white);
+  }
+  .video-card .frame{
+    position:relative;
+    background:#000;
+    max-width:300px;
+    margin:0 auto;
+  }
+  .video-card video{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  .video-cap{
+    padding:16px 20px 20px;
+    border-top:1px solid var(--paper-line);
+  }
+  .video-cap h4{
+    font-family:var(--display);
+    font-size:16px;
+    font-weight:600;
+    color:var(--blue-deep);
+    margin-bottom:6px;
+  }
+  .video-cap p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.55;
+  }
+  .video-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+  }
+  .video-tags span{
+    font-family:var(--mono);
+    font-size:10.5px;
+    padding:3px 8px;
+    border:1px solid var(--blue-line);
+    color:var(--blue-mid);
+  }
+
+  .proof-copy p{
+    font-size:15.5px;
+    color:var(--ink);
+    max-width:56ch;
+    margin-bottom:16px;
+  }
+
+  .doc-block{
+    margin-top:8px;
+  }
+  .doc-block h4{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--paper-line);
+  }
+
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:10px;
+    margin-bottom:14px;
+  }
+  @media (max-width:640px){
+    .gallery{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  .gallery button{
+    all:unset;
+    cursor:zoom-in;
+    display:block;
+    border:1px solid var(--paper-line);
+    background:var(--white);
+    overflow:hidden;
+    aspect-ratio:0.77/1;
+  }
+  .gallery button img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.35s ease;
+  }
+  .gallery button:hover img{transform:scale(1.06);}
+  .gallery button:focus-visible{outline:2px solid var(--racing); outline-offset:2px;}
+
+  .doc-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:6px;
+  }
+  .doc-links a{
+    font-family:var(--mono);
+    font-size:12px;
+    text-decoration:none;
+    color:var(--blue-deep);
+    border:1px solid var(--blue-line);
+    padding:8px 14px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .doc-links a:hover{border-color:var(--racing); color:var(--racing);}
+
+  .poster-preview{
+    display:block;
+    width:100%;
+    border:1px solid var(--paper-line);
+    cursor:zoom-in;
+    margin-bottom:16px;
+    background:var(--white);
+  }
+  .poster-preview img{
+    width:100%;
+    display:block;
+  }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(14,20,27,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{
+    max-width:min(900px, 92vw);
+    max-height:86vh;
+    object-fit:contain;
+    border:1px solid rgba(255,255,255,0.15);
+  }
+  .lightbox-close{
+    position:absolute;
+    top:22px;
+    right:28px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--white);
+    background:none;
+    border:1px solid rgba(255,255,255,0.35);
+    padding:7px 12px;
+    cursor:pointer;
+  }
+  .lightbox-close:hover{border-color:var(--racing); color:var(--racing);}
+
+  /* ---------- placeholder banner for future content ---------- */
+  .coming{
+    border:1px dashed var(--blue-line);
+    padding:26px 26px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .coming b{color:var(--blue-deep);}
+
+  /* ---------- title block / footer ---------- */
+  footer{
+    position:relative;
+    z-index:1;
+    padding:64px 0 40px;
+  }
+  .title-block{
+    border:1px solid var(--blue-deep);
+    background:var(--blue-deep);
+  }
+  .tb-top{
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  .tb-top.cols-4{
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+  @media (max-width:640px){
+    .tb-top, .tb-top.cols-4{grid-template-columns:1fr;}
+  }
+  .tb-cell{
+    padding:20px 24px;
+    border-right:1px solid rgba(255,255,255,0.18);
+    border-bottom:1px solid rgba(255,255,255,0.18);
+  }
+  .tb-cell:last-child{border-right:none;}
+  .tb-label{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(251,250,245,0.55);
+    margin-bottom:8px;
+  }
+  .tb-value{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:15px;
+    color:var(--white);
+  }
+  .tb-value a{text-decoration:none;}
+  .tb-value a:hover{color:var(--gold);}
+  .tb-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 24px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:rgba(251,250,245,0.55);
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .to-top{
+    text-decoration:none;
+    color:var(--gold);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:5px 10px;
+  }
+  .to-top:hover{border-color:var(--gold); color:var(--gold); background:rgba(255,255,255,0.06);}
+
+  /* ---------- pixel scenes (fun, not data) ---------- */
+  .pixel-scene{
+    margin-top:18px;
+    padding:16px 12px 8px;
+    border:1px dashed var(--blue-line);
+    background:var(--paper);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+  }
+  .pixel-scene svg{ display:block; shape-rendering:crispEdges; }
+  .pixel-scene .plot-cap{ margin-top:8px; text-align:center; }
+  .pixel-scene .corner-marker text{ shape-rendering:auto; font-family:var(--mono); }
+  .pixel-stats{
+    display:flex;
+    width:270px;
+    margin-top:12px;
+    border:1px solid var(--blue-line);
+    border-bottom:none;
+    background:var(--white);
+  }
+  .pixel-stats:last-of-type{ border-bottom:1px solid var(--blue-line); }
+  .pixel-stat{
+    flex:1;
+    padding:7px 4px;
+    text-align:center;
+    border-right:1px solid var(--paper-line);
+  }
+  .pixel-stat:last-child{ border-right:none; }
+  .pixel-stat-k{
+    display:block;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin-bottom:3px;
+  }
+  .pixel-stat-v{
+    display:block;
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    color:var(--blue-deep);
+  }
+  .pixel-stat-delta{
+    display:block;
+    font-family:var(--mono);
+    font-size:10px;
+    font-weight:600;
+    margin-top:2px;
+  }
+
+  .pixel-baja svg{ width:270px; height:auto; aspect-ratio:240/225; }
+  .pixel-baja .track-car{
+    offset-path: path("M 34,15 L 90,15 L 105,30 L 120,15 L 190,15 A 30,30 0 0 1 220,45 L 220,90 L 200,100 L 220,110 L 220,143 A 12,12 0 0 1 208,155 L 165,155 A 20,20 0 0 1 155,175 L 145,195 A 18,18 0 1 1 109,195 L 99,175 A 20,20 0 0 1 89,155 L 44,155 A 24,24 0 0 1 20,131 L 20,29 A 14,14 0 0 1 34,15 Z");
+    offset-rotate:auto;
+    animation:trackLap 9s linear infinite;
+  }
+  @keyframes trackLap{
+    0%{ offset-distance:0%; }
+    10%{ offset-distance:6%; }
+    20%{ offset-distance:24%; }
+    30%{ offset-distance:29%; }
+    40%{ offset-distance:46%; }
+    50%{ offset-distance:52%; }
+    60%{ offset-distance:67%; }
+    70%{ offset-distance:74%; }
+    80%{ offset-distance:79%; }
+    90%{ offset-distance:95%; }
+    100%{ offset-distance:100%; }
+  }
+  .pixel-baja .car-body{ animation:trackJump 0.5s ease-in-out infinite; }
+  @keyframes trackJump{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-1.5px); }
+  }
+
+  .pixel-kuka svg{ width:270px; height:auto; aspect-ratio:64/40; }
+  .pixel-kuka .arm1{
+    transform-box:fill-box; transform-origin:50% 100%;
+    animation:kukaArm1 6s ease-in-out infinite alternate;
+  }
+  @keyframes kukaArm1{
+    0%{ transform:rotate(-30deg); }
+    18%{ transform:rotate(-30deg); }
+    50%{ transform:rotate(0deg); }
+    82%{ transform:rotate(30deg); }
+    100%{ transform:rotate(30deg); }
+  }
+  .pixel-kuka .prong-l{ animation:kukaProngL 6s ease-in-out infinite alternate; }
+  .pixel-kuka .prong-r{ animation:kukaProngR 6s ease-in-out infinite alternate; }
+  @keyframes kukaProngL{
+    0%{ transform:translateX(0); }
+    18%{ transform:translateX(2.5px); }
+    82%{ transform:translateX(2.5px); }
+    100%{ transform:translateX(0); }
+  }
+  @keyframes kukaProngR{
+    0%{ transform:translateX(0); }
+    18%{ transform:translateX(-2.5px); }
+    82%{ transform:translateX(-2.5px); }
+    100%{ transform:translateX(0); }
+  }
+  .pixel-kuka .kuka-box{
+    transform-box:fill-box;
+    animation:kukaBox 6s ease-in-out infinite alternate;
+  }
+  @keyframes kukaBox{
+    0%{ transform:translate(0,0); }
+    18%{ transform:translate(0,0); }
+    50%{ transform:translate(19px,-20px); }
+    82%{ transform:translate(38px,0); }
+    100%{ transform:translate(38px,0); }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><b>YS</b><span>/ ENG PORTFOLIO</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#honors">Honors</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#proof">Documentation</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero section-frame">
+    <span class="crosshair tl"></span><span class="crosshair tr"></span>
+    <div class="wrap">
+      <h1 class="name">Yuvraj<br>Singh</h1>
+      <div class="hero-tagline" aria-live="polite">
+        <span class="tagline-text" id="taglineText">Self-Made Car Nerd</span>
+      </div>
+      <p class="hero-role">
+        Industrial Engineering student at <span class="hl">Purdue University</span>,
+        Class of 2029. Steering &amp; Brakes, <span class="hl">Purdue Baja Racing</span>.
+        Summer researcher at the <span class="hl">match Institute</span>, Hannover, Germany.
+      </p>
+
+      <div class="hero-tape">
+        <div class="tape-item">
+          <div class="tape-label">Institution</div>
+          <div class="tape-value">Purdue University</div>
+        </div>
+        <div class="tape-item">
+          <div class="tape-label">Program</div>
+          <div class="tape-value">B.S. Industrial Engineering</div>
+        </div>
+        <div class="tape-item">
+          <div class="tape-label">Team</div>
+          <div class="tape-value">Baja SAE — Steering &amp; Brakes</div>
+        </div>
+        <div class="tape-item">
+          <div class="tape-label">Contact</div>
+          <div class="tape-value"><a href="mailto:ysingh0227@gmail.com">ysingh0227@gmail.com</a></div>
+        </div>
+        <div class="tape-item">
+          <div class="tape-label">LinkedIn</div>
+          <div class="tape-value"><a href="https://www.linkedin.com/in/yuvraj-singh-593522331/" target="_blank" rel="noopener">/in/yuvraj-singh</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="section-frame">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">About</div>
+        </div>
+        <div class="section-num">PURDUE — WEST LAFAYETTE, IN</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>
+            I'm a sophomore studying Industrial Engineering at Purdue, where I spend most of my
+            time on the parts of a machine that have to fail predictably: brakes, drivetrain, and
+            the structures that hold them together. On <span class="accent">Purdue Baja Racing</span>,
+            I work on the Steering &amp; Brakes subsystem — thermal analysis and rotor design for a
+            car that has to survive four hours of endurance racing — and helped out with the
+            drivetrain team on CAD/CAM for the competition gearbox.
+          </p>
+          <p>
+            This past summer I researched at <span class="accent">match — the Institute of
+            Assembly Technology and Robotics</span> in Hannover, Germany, where I designed and
+            built RobotSelector, a mixed-reality app for identifying industrial KUKA robots and
+            streaming their live sensor telemetry — my first experience working inside a European
+            research lab.
+          </p>
+          <p>
+            I'm also part of Purdue's Student Engineering Research Program (SERP), continuing that
+            same AR/telemetry work, and I founded <span class="accent">Future Engineers Academy</span>,
+            a free non-profit that runs hands-on STEM programming for elementary and middle-school
+            kids around Long Island.
+          </p>
+        </div>
+
+        <div class="spec-card reveal">
+          <h3>Quick Specs</h3>
+          <div class="spec-row"><span class="spec-k">NAME</span><span class="spec-v">Yuvraj Singh</span></div>
+          <div class="spec-row"><span class="spec-k">LOCATION</span><span class="spec-v">Hicksville, NY</span></div>
+          <div class="spec-row"><span class="spec-k">MAJOR</span><span class="spec-v">Industrial Engineering</span></div>
+          <div class="spec-row"><span class="spec-k">CLASS</span><span class="spec-v">2029</span></div>
+          <div class="spec-row"><span class="spec-k">TEAM</span><span class="spec-v">Baja SAE</span></div>
+          <div class="spec-row"><span class="spec-k">SUBSYSTEM</span><span class="spec-v">Steering &amp; Brakes</span></div>
+          <div class="spec-row"><span class="spec-k">RESEARCH</span><span class="spec-v">SERP</span></div>
+          <div class="spec-row"><span class="spec-k">EMAIL</span><span class="spec-v"><a href="mailto:sing2124@purdue.edu">sing2124@purdue.edu</a></span></div>
+          <div class="spec-row"><span class="spec-k">PHONE</span><span class="spec-v"><a href="tel:+15164500722">516-450-0722</a></span></div>
+          <div class="spec-row"><span class="spec-k">LINKEDIN</span><span class="spec-v"><a href="https://www.linkedin.com/in/yuvraj-singh-593522331/" target="_blank" rel="noopener">View Profile ↗</a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="section-frame">
+    <span class="crosshair tl"></span><span class="crosshair tr"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Experience</div>
+        </div>
+        <div class="section-num">04 ENTRIES</div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          MAY — JUL 2026
+          <span class="loc">Hannover, Germany</span>
+          <span class="exp-flag">Featured</span>
+        </div>
+        <div class="exp-body">
+          <h3>Researcher</h3>
+          <div class="exp-org">match — Institute of Assembly Technology and Robotics</div>
+          <p>
+            Designed and built RobotSelector, a mixed-reality app for identifying industrial KUKA
+            robotic arms and displaying live sensor telemetry, developed in parallel for Apple
+            Vision Pro (visionOS) and iPad (iPadOS).
+          </p>
+          <ul>
+            <li>Engineered an ARKit + RealityKit selection system letting users tap or gaze-select a real robot and highlight it with a dynamic AR overlay</li>
+            <li>Integrated a custom-trained Roboflow instance-segmentation model for KUKA-specific detection via a serverless REST pipeline, replacing generic foreground segmentation</li>
+            <li>Built a live telemetry system pulling temperature, speed, and load from InfluxDB into a floating SwiftUI panel anchored in 3D space above the robot</li>
+            <li>Diagnosed a visionOS platform constraint (no public API for raw camera frames) and architected a forward-compatible pipeline with a static-image fallback, ready to accept live frames the moment Apple exposes the capability</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          OCT 2025 — PRESENT
+          <span class="loc">West Lafayette, IN</span>
+        </div>
+        <div class="exp-body">
+          <h3>Member — Steering &amp; Brakes</h3>
+          <div class="exp-org">Purdue Baja Racing — Baja SAE</div>
+          <p>
+            Design, analysis, and validation work on the car's braking system, including thermal
+            analysis of the brake rotors under endurance-race loading. Also helped the drivetrain
+            team with CAD/CAM on the competition gearbox.
+          </p>
+          <ul>
+            <li>1st Overall, 1st Endurance, 1st Hill Climb — Baja SAE Oregon 2026</li>
+            <li>Brake rotor thermal modeling built on the team's DCR documentation and validated vehicle parameters</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          SEP 2020 — JUL 2025
+          <span class="loc">Bethpage, NY</span>
+        </div>
+        <div class="exp-body">
+          <h3>Captain / Drive Coach</h3>
+          <div class="exp-org">FIRST Robotics Competition</div>
+          <p>
+            Nearly five years on a FIRST robotics team, moving from member to Drive Team Captain
+            and Drive Coach, plus starting a community outreach program for the wider FRC
+            community.
+          </p>
+          <ul>
+            <li>Won FIRST Impact Award (2024) and Engineering Inspiration Award (2022, 2023, 2024)</li>
+            <li>Won the Long Island Regional (2022); finalist at the New York City Regional (2024)</li>
+            <li>Placed #19 at the international competition as Drive Team Captain (2024–2025)</li>
+            <li>Founded FIRST Together, a community outreach program for the FRC community</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          JUL 2023 — PRESENT
+          <span class="loc">Hicksville, NY</span>
+        </div>
+        <div class="exp-body">
+          <h3>Founder</h3>
+          <div class="exp-org">Future Engineers Academy</div>
+          <p>
+            A free non-profit introducing elementary and middle-school kids to STEM — forensics,
+            engineering, biology — through hands-on activities and presentations, currently
+            running at the Hicksville Public Library and expanding to Queens, the greater New York
+            area, and Indiana.
+          </p>
+          <div class="doc-links" style="margin-top:10px;">
+            <a href="https://sites.google.com/view/feacademy/" target="_blank" rel="noopener">↗ feacademy.site</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead" style="margin-top:32px;">Also Involved With</div>
+      <div class="stack-wrap reveal">
+        <span class="chip">Sports Analytics Purdue (SAP) — member since Oct 2026</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= HONORS ================= -->
+  <section id="honors" class="section-frame">
+    <span class="crosshair tl"></span><span class="crosshair tr"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Honors &amp; Awards</div>
+        </div>
+        <div class="section-num">6 ENTRIES</div>
+      </div>
+
+      <div class="ptable-wrap reveal">
+        <table class="ptable">
+          <thead>
+            <tr><th>Award</th><th>Program</th><th>Year</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1st Overall · 1st Endurance · 1st Hill Climb</td><td>Baja SAE Oregon</td><td>2026</td></tr>
+            <tr><td>FIRST Impact Award</td><td>FIRST Robotics Competition</td><td>2024</td></tr>
+            <tr><td>Engineering Inspiration Award</td><td>FIRST Robotics Competition</td><td>2022, 2023, 2024</td></tr>
+            <tr><td>Long Island Regional Winner</td><td>FIRST Robotics Competition</td><td>2022</td></tr>
+            <tr><td>New York City Regional Finalist</td><td>FIRST Robotics Competition</td><td>2024</td></tr>
+            <tr><td>3rd Place Engineering Finalist, Long Island</td><td>Junior Science &amp; Humanities Symposium</td><td>2023–2024</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects" class="section-frame">
+    <span class="crosshair tl"></span><span class="crosshair tr"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Projects</div>
+        </div>
+        <div class="section-num">03 FEATURED</div>
+      </div>
+
+      <div class="project-card reveal" id="project-rotor">
+        <button type="button" class="project-head" aria-expanded="false" aria-controls="project-rotor-body">
+          <div class="project-head-top">
+            <h3>Brake Rotor Thermal Analysis</h3>
+            <span class="project-toggle"></span>
+          </div>
+          <div class="project-date">Ongoing — since June 2026</div>
+          <div class="sub">
+            A MATLAB thermal and stress model for the Baja SAE rear brake rotor — built directly
+            on the team's Design Review Board (DRB) thermal-analysis flowchart, using validated
+            vehicle parameters pulled from the car's DCR documentation rather than placeholder
+            numbers.
+          </div>
+          <div class="project-tags">
+            <span class="chip">Purdue Baja Racing — Steering &amp; Brakes</span>
+            <span class="chip gold">MATLAB</span>
+            <span class="chip gold">Thermal FEA</span>
+            <span class="chip gold">Lumped-Capacitance Modeling</span>
+            <span class="chip gold">Thermal Stress</span>
+          </div>
+          <span class="exp-flag">Script — Work in Progress</span>
+          <div class="project-status-line"></div>
+        </button>
+
+        <div class="project-collapse" id="project-rotor-body">
+        <div class="project-collapse-inner">
+        <div class="project-body">
+          <p>
+            Endurance racing puts a brake rotor through hundreds of hard stops over four hours —
+            the question this script answers is whether a given rotor design can absorb that heat
+            without cracking. It walks the full DRB flowchart end to end: total braking energy,
+            how that energy splits between rotor and pad, single-stop temperature rise, a
+            multi-hour endurance simulation with convective cooling, a thermal-stress failure
+            check, and finally a sizing sweep for how much mass can be pocketed out of the rotor
+            before it violates its thermal budget.
+          </p>
+          <ul class="intro-list">
+            <li>Vehicle inputs are pulled from the team's Overall DCR Falcon Baseline — measured 392 lb (177.8 kg) comp-ready weight and 35.4 mph top speed — not estimates.</li>
+            <li>Brake bias (65% rear / 35% front) comes from the Steering &amp; Brakes design poster's actual achieved value, not the DCR's target range.</li>
+            <li>Every assumption that isn't backed by a measurement is flagged inline as <code style="font-family:var(--mono); background:var(--paper); padding:1px 5px;">EDIT ME</code> in the script, so the model is explicit about where it's still conservative versus where it's grounded in real data.</li>
+          </ul>
+
+          <div class="note">
+            <b>This script is a living document, not a finished deliverable.</b> The latest run
+            updated the rotor mass/geometry from current CAD and replaced the old stationary
+            (zero-convection) cooling assumption with a light forced-convection estimate — every
+            number below is from that run. Thermal FOS at peak still comes in under 1.0, so this is
+            an open problem the team is actively working, not a finished result.
+          </div>
+
+          <div class="subhead">Model Pipeline — 6 Stages</div>
+          <div class="pipeline">
+            <div class="pipeline-step">Braking Energy (vehicle KE)</div>
+            <div class="pipeline-step">Effusivity Split (rotor vs. pad)</div>
+            <div class="pipeline-step">Single-Stop ΔT (adiabatic)</div>
+            <div class="pipeline-step">Endurance Time-March (4 hr)</div>
+            <div class="pipeline-step">Thermal Stress → Failure Temp</div>
+          </div>
+
+          <div class="subhead">Validated Inputs</div>
+          <div class="ptable-wrap">
+            <table class="ptable">
+              <thead>
+                <tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Vehicle mass</td><td>177.8 kg (392 lb)</td><td>Overall DCR Falcon Baseline — measured, comp-ready</td></tr>
+                <tr><td>Top speed</td><td>15.83 m/s (35.4 mph, 2WD)</td><td>Overall DCR Falcon Baseline — measured</td></tr>
+                <tr><td>Brake bias</td><td>65% rear / 35% front</td><td>Steering &amp; Brakes design poster — achieved value</td></tr>
+                <tr><td>Rotor material</td><td>Steel 4130, annealed</td><td>Rotor material spec</td></tr>
+                <tr><td>Rotor mass (CAD)</td><td>0.451 kg</td><td>Current CAD model — updated from 0.35 kg</td></tr>
+                <tr><td>Rotor OD / ID</td><td>177.8 mm / 78.2 mm</td><td>Current CAD model</td></tr>
+                <tr><td>Rotor thickness</td><td>2.286 mm</td><td>Current CAD model</td></tr>
+                <tr><td>Endurance event count</td><td>~60 brake events / hr</td><td>Derived from 3:51.4 avg lap time, ~4 zones/lap</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="subhead">Simulation Results</div>
+          <div class="metric-grid">
+            <div class="metric-item">
+              <div class="m-label">Energy per stop</div>
+              <div class="m-value">21.9 kJ</div>
+              <div class="m-note">Whole-vehicle KE dissipated in one braking event</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Rotor heat fraction</div>
+              <div class="m-value">80.0%</div>
+              <div class="m-note">Effusivity-based split of energy into the rotor vs. pad</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Single-stop ΔT</div>
+              <div class="m-value">52.9 K</div>
+              <div class="m-note">Adiabatic rise, no time to cool (conservative floor) — down from 68.3 K after the CAD mass update</div>
+            </div>
+            <div class="metric-item flag">
+              <div class="m-label">Peak endurance temp</div>
+              <div class="m-value">310.6 °C</div>
+              <div class="m-note">Down from 406 °C — re-run with the light forced-convection model (h_conv ≈ 50), reached at t ≈ 3.8 hr</div>
+            </div>
+            <div class="metric-item flag">
+              <div class="m-label">Thermal FOS at peak</div>
+              <div class="m-value">0.76</div>
+              <div class="m-note">Up from 0.57, but still below 1.0 — real crack risk under this profile, not solved yet</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Est. failure temp</div>
+              <div class="m-value">243 °C</div>
+              <div class="m-note">Bulk rotor temp where thermal FOS would hit 1.0 — unaffected by the mass/cooling update</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Min. mass for capacity</div>
+              <div class="m-value">0.132 kg</div>
+              <div class="m-note">vs. 0.451 kg current CAD mass — 242% margin at target FOS 1.2</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Max pocketable mass</div>
+              <div class="m-value">40%</div>
+              <div class="m-note">Upper bound of the swept range before violating min. mass</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Structural energy capacity</div>
+              <div class="m-value">46.8 kJ</div>
+              <div class="m-note">Max single-event energy before thermal FOS hits 1.0 — new in this script revision</div>
+            </div>
+            <div class="metric-item">
+              <div class="m-label">Capacity used per stop</div>
+              <div class="m-value">24.3%</div>
+              <div class="m-note">Current single-event input vs. structural energy capacity above</div>
+            </div>
+          </div>
+
+          <div class="plot-figure" style="margin-top:20px;">
+            <img src="assets/rotor-simulation-plots.jpg" alt="Four-panel plot: energy split sensitivity, endurance rotor temperature, pocket removal vs thermal mass limit, and thermal FOS vs pocket removal">
+          </div>
+          <div class="plot-cap">Fig. — energy-split sensitivity, simulated 4-hour endurance temperature trace, and the rotor-sizing sweep. Generated from the prior script run — regenerating against the updated cooling model and CAD mass is the next step.</div>
+
+          <div class="subhead">Engineering Insight</div>
+          <div class="insight-box">
+            <div class="i-label">Reading the result, not just running the script</div>
+            <p>
+              The endurance simulation originally treated the rotor as <b>stationary, with zero
+              forced convection</b>, even though the car is actually moving and getting airflow
+              between brake zones. That assumption was unrealistically pessimistic for a full
+              4-hour race, so it's been replaced with a light-forced-convection estimate
+              (<code style="font-family:var(--mono); background:var(--blue-deep); color:var(--gold); padding:1px 5px;">h_conv</code>
+              &nbsp;≈ 50 W/m²K, still well below full ram-air cooling at speed). Re-running with
+              that change, plus the updated 0.451 kg CAD mass, dropped simulated peak rotor
+              temperature from ~406°C to <b>310.6°C</b> and raised the thermal factor of safety
+              from 0.57 to <b>0.76</b>.
+            </p>
+            <p>
+              0.76 is progress, not a pass. The rotor now fails by a smaller margin instead of a
+              larger one, but it's still under the 1.0 threshold at the simulated peak — reached
+              about 3.8 hours into the 240-event run, with the rotor cooling back down to 56.6°C by
+              the end. That's the real open problem here, not the cooling coefficient: the model
+              still predicts a crack risk under this specific duty cycle.
+            </p>
+            <p>
+              The mass side of the ledger looks healthier. The current 0.451 kg CAD rotor clears
+              the 0.132 kg thermal-capacity floor by a 242% margin, and a known prior-year rotor
+              (0.450 kg) clears the same floor by 241.5% in the new reference-rotor cross-check
+              (Stage 6) — so there's room to add material for thermal capacity without meaningfully
+              hurting the pocketing budget. Next step is deciding whether to close the FOS gap with
+              more mass, better real cooling data, or both.
+            </p>
+          </div>
+
+          <div class="subhead">Core Formulas</div>
+          <div class="code-block">// Stage 2 — thermal-effusivity energy split (heat into rotor vs. pad)
+<span class="c-comment">// e = sqrt(rho * k * cp), effusivity of each material</span>
+gamma_d = (e_rotor*A_contact) / (e_rotor*A_contact + e_pad*A_contact);
+
+<span class="c-comment">// Stage 5 — constrained thermal (biaxial) stress from a radial gradient</span>
+sigma_thermal = rotor.E * rotor.alpha * dT_gradient / (1 - rotor.nu);
+FOS_thermal   = rotor.yield / sigma_thermal;
+
+<span class="c-comment">// Stage 5 (new) — max single-event energy before FOS hits 1.0</span>
+Q_structural_capacity = rotor.mass * rotor.cp * dT_bulk_fail;</div>
+
+          <div class="subhead">Sample Console Output</div>
+          <div class="code-block"><span class="c-comment">// running the script prints a stage-by-stage log to the command window — a representative slice:</span>
+
+=== STAGE 1: Single-Stop Braking Energy ===
+Vehicle KE dissipated per brake event: 21921.8 J
+Energy reaching this rotor (rear, 65.0% share): 14249.1 J
+
+<span class="c-comment">// ...</span>
+
+=== STAGE 4: Endurance Simulation ===
+Simulated 240 brake events over 4.0 hr
+Peak rotor temperature: 310.6 C at t = 13822 s
+Final rotor temperature: 56.6 C
+
+<span class="c-comment">// ...</span>
+
+=== STAGE 5: Thermal Stress Check ===
+Thermal FOS at current peak temp: 0.76
+Estimated rotor bulk temp at FAILURE (FOS=1): 243 C</div>
+
+          <div class="proj-footer">
+            <span class="status">Status — active, thermal FOS at peak (0.76) still below 1.0 — next step is closing that gap with more mass, better cooling data, or both</span>
+            <a href="assets/BAJA_Thermal_Script.m" download="BAJA_Thermal_Script.m">↓ Download script (.m)</a>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="margin-top:40px;" id="project-pinion">
+        <button type="button" class="project-head" aria-expanded="false" aria-controls="project-pinion-body">
+          <div class="project-head-top">
+            <h3>Destructive Pinion Testing</h3>
+            <span class="project-toggle"></span>
+          </div>
+          <div class="project-date">December 2025 &ndash; March 2026</div>
+          <div class="sub">
+            A static-load test rig for the Baja SAE drivetrain pinion — validated against the
+            team's analytical calculator at a safe baseline, then deliberately pushed past it with
+            a reduced face width to generate a real destructive-failure data point.
+          </div>
+          <div class="project-tags">
+            <span class="chip">Purdue Baja Racing — Drivetrain</span>
+            <span class="chip gold">SolidWorks</span>
+            <span class="chip gold">Static Load Testing</span>
+            <span class="chip gold">Failure Analysis</span>
+          </div>
+          <div class="project-status-line"></div>
+        </button>
+
+        <div class="project-collapse" id="project-pinion-body">
+        <div class="project-collapse-inner">
+        <div class="project-body">
+          <p>
+            A destructive pinion testing rig was built by modifying a previous destructive rotor
+            jig in SolidWorks, then assembled and run in the Baja shop. The goal was to validate the
+            current car's pinion tooth geometry under increasing static load and check it against
+            the team's analytical hand-calculator before trusting either one blindly.
+          </p>
+          <p>
+            Initial validation at 0.5" face width — the current car's configuration, reduced from
+            0.65" — held up to roughly 105 ft-lbs with no visible tooth wear, chipping, or
+            deformation, closely matching the calculator's prediction. That's a solid baseline, but
+            a rig that never breaks anything doesn't tell you where the real limit is.
+          </p>
+          <ul class="intro-list">
+            <li>0.5" face width pinion held exactly as expected, with no signs of failure at ~105 ft-lbs</li>
+            <li>Strong correlation between test results and the analytical calculator at baseline</li>
+            <li>Rig proved reliable for repeatable data collection across load conditions</li>
+            <li>Face width reduced to 0.1–0.15" to intentionally push the geometry past its limit</li>
+          </ul>
+
+          <div class="subhead">Test Timeline</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-num">01</div>
+              <h5>Rig Modification</h5>
+              <p>Adapted a prior destructive rotor jig in SolidWorks for the pinion's drive interface and static load path.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">02</div>
+              <h5>Baseline Validation</h5>
+              <p>0.5" face width (current car config) held ~105 ft-lbs with zero visible tooth wear or deformation — closely matched the calculator.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">03</div>
+              <h5>Reduced-Width Setup</h5>
+              <p>Machined a 0.1–0.15" face width pinion, deliberately undersized to force a failure under load.</p>
+            </div>
+            <div class="tl-item" style="background:var(--blue-deep);">
+              <div class="tl-num" style="color:var(--gold);">Dec 2025 &ndash; Mar 2026</div>
+              <h5 style="color:var(--white);">Destructive Test &amp; Failure</h5>
+              <p style="color:rgba(251,250,245,0.75);">Loaded to failure on camera, capturing the peak load and failure mode for direct model correlation.</p>
+            </div>
+          </div>
+
+          <div class="subhead">Rig Design &mdash; SolidWorks</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:10px;">
+            <div class="plot-figure">
+              <img src="assets/pinion-rig-full.jpg" alt="SolidWorks isometric of the full pinion test rig with torque-wrench drive interface">
+            </div>
+            <div class="plot-figure">
+              <img src="assets/pinion-rig-detail.jpg" alt="Close-up CAD detail of the fixture blocks and shaft coupling">
+            </div>
+          </div>
+          <div class="plot-cap">Fig. &mdash; SolidWorks rig design: full assembly with torque-wrench interface, and fixture-block detail. Same jig used for both the baseline and destructive tests.</div>
+
+          <div class="subhead">Result</div>
+          <div class="plot-figure" style="max-width:320px;">
+            <img src="assets/pinion-failure-moment.jpg" alt="Digital load readout climbing toward peak just before the pinion tooth failed">
+          </div>
+          <div class="plot-cap">Fig. &mdash; load climbing on the digital readout moments before the tooth gave way. Full clip in Documentation &darr;.</div>
+          <div class="insight-box">
+            <div class="i-label">Where the model meets reality</div>
+            <p>
+              The reduced 0.1&ndash;0.15" face width did exactly what the 0.5" baseline couldn't: it
+              failed. The load climbed steadily on the digital readout, then spiked and dropped out
+              the instant the tooth gave way &mdash; a clean, repeatable failure event instead of an
+              assumption.
+            </p>
+            <p>
+              That failure point is the actual data the team needed. The 0.5" baseline only
+              confirmed the calculator was <b>directionally</b> right; this test gives a real number
+              to calibrate it against &mdash; the same rigor applied everywhere on this site: be
+              explicit about what's measured versus assumed.
+            </p>
+          </div>
+
+          <div class="proj-footer">
+            <span class="status">Status &mdash; baseline validated, destructive failure achieved Mar 2026, results feeding back into the analytical model</span>
+            <a href="#proof">View test footage &darr;</a>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" style="margin-top:40px;" id="project-robotselector">
+        <button type="button" class="project-head" aria-expanded="false" aria-controls="project-robotselector-body">
+          <div class="project-head-top">
+            <h3>RobotSelector</h3>
+            <span class="project-toggle"></span>
+          </div>
+          <div class="project-date">May 2026 &ndash; July 2026</div>
+          <div class="sub">
+            Identifying KUKA robotic arms on the shop floor via AR and surfacing their live
+            machine telemetry in place — removing the need for a separate data-acquisition
+            dashboard. Built for Purdue's Student Engineering Research Program.
+          </div>
+          <div class="project-tags">
+            <span class="chip">Apple Vision Pro — visionOS</span>
+            <span class="chip">iPad — iPadOS</span>
+            <span class="chip gold">Swift</span>
+            <span class="chip gold">SwiftUI</span>
+            <span class="chip gold">RealityKit</span>
+            <span class="chip gold">ARKit</span>
+            <span class="chip gold">Roboflow</span>
+            <span class="chip gold">InfluxDB</span>
+          </div>
+          <div class="project-status-line"></div>
+        </button>
+
+        <div class="project-collapse" id="project-robotselector-body">
+        <div class="project-collapse-inner">
+        <div class="project-body">
+          <p>
+            Industrial mixed reality lets a technician look at real machinery and see live,
+            contextual data floating in space, with no separate dashboard or manual lookup
+            required. RobotSelector recognizes a specific KUKA robot through the camera, lets the
+            user select it with a gaze-and-pinch or a tap, and displays its live telemetry —
+            temperature, speed, load — directly above it in AR.
+          </p>
+          <ul class="intro-list">
+            <li>Targets two platforms from largely shared code: Apple Vision Pro (visionOS, hands-free gaze + pinch) and iPad (iPadOS, tap-to-select via ARKit raycasting), so it can be tested on hardware available in the lab.</li>
+            <li>Grew out of an earlier iOS object-detection prototype (AVFoundation + Core ML), then moved to ARKit scene reconstruction on Vision Pro, then added a custom-trained computer-vision model and live sensor telemetry.</li>
+            <li>Key challenge: consumer AR platforms are built around strict camera-privacy models, and general-purpose vision models don't reliably distinguish one KUKA arm from the surrounding machinery — both had to be solved from scratch.</li>
+          </ul>
+
+          <div class="subhead">Platform Comparison</div>
+          <div class="ptable-wrap">
+            <table class="ptable">
+              <thead>
+                <tr><th>Concept</th><th>visionOS</th><th>iPad</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Entry point</td><td>ImmersiveSpace + WindowGroup</td><td>WindowGroup only</td></tr>
+                <tr><td>AR view</td><td>RealityView</td><td>ARView via UIViewRepresentable</td></tr>
+                <tr><td>Gesture</td><td>SpatialTapGesture</td><td>UITapGestureRecognizer</td></tr>
+                <tr><td>Mesh access</td><td>SceneReconstructionProvider</td><td>ARWorldTrackingConfiguration</td></tr>
+                <tr><td>Hit detection</td><td>Collision on mesh entities</td><td>arView.raycast()</td></tr>
+                <tr><td>Highlight</td><td>Material on mesh entity</td><td>Sphere entity at hit point</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="subhead">Live Detection Pipeline</div>
+          <div class="pipeline">
+            <div class="pipeline-step">Camera / AR Frame</div>
+            <div class="pipeline-step">Roboflow Inference (every 1.5s)</div>
+            <div class="pipeline-step">Confidence Filter (≥ 0.5, KUKA class)</div>
+            <div class="pipeline-step">AR Highlight + Segmentation Overlay</div>
+            <div class="pipeline-step">InfluxDB Telemetry Polling (2s)</div>
+          </div>
+
+          <div class="subhead">Development Timeline</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-num">01</div>
+              <h5>iOS Camera Prototype</h5>
+              <p>Live AVFoundation feed with Vision-framework object detection to learn the core capture pipeline before touching AR.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">02</div>
+              <h5>Core ML Object Detection</h5>
+              <p>Upgraded from Vision rectangle detection (fell over on curved objects) to a YOLOv3 Core ML model via VNCoreMLRequest.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">03</div>
+              <h5>visionOS Mesh Selection</h5>
+              <p>Built the first RobotSelector visionOS app — ARKit SceneReconstructionProvider meshes the room, tap highlights the chunk.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">04</div>
+              <h5>iPad Port</h5>
+              <p>Ported selection logic to iPad using ARWorldTrackingConfiguration and arView.raycast(), with automatic LiDAR fallback.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">05</div>
+              <h5>InfluxDB Telemetry</h5>
+              <p>Added an InfluxDB client (line-protocol writes, Flux queries) and a floating RobotDataOverlay panel above the selected robot.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">06–07</div>
+              <h5>Custom ML via Roboflow</h5>
+              <p>Replaced generic Vision segmentation with a custom-trained Roboflow instance-segmentation model, secured via an .xcconfig API key.</p>
+            </div>
+            <div class="tl-item">
+              <div class="tl-num">08</div>
+              <h5>Camera Restriction Discovered</h5>
+              <p>Found that visionOS 1.0–1.2 exposes no public API for raw camera frames — a deliberate privacy limit, not a bug — and built static-image workarounds to keep developing.</p>
+            </div>
+            <div class="tl-item" style="background:var(--blue-deep);">
+              <div class="tl-num" style="color:var(--gold);">What's next</div>
+              <h5 style="color:var(--white);">Live camera access, multi-robot routing</h5>
+              <p style="color:rgba(251,250,245,0.75);">Full hardware implementation on physical Apple Vision Pro once Apple exposes a frame-stream API — no iPad needed.</p>
+            </div>
+          </div>
+
+          <div class="subhead">Key Challenges</div>
+          <div class="challenge-grid">
+            <div class="challenge-card">
+              <h5>visionOS Camera Restriction</h5>
+              <p>As of visionOS 1.0–1.2, Apple provides no public API to stream raw camera frames — an intentional privacy decision, not a bug — which blocked the planned Roboflow inference loop on Vision Pro hardware.</p>
+              <p class="fix"><b>Fix —</b> mesh-entity tap selection (geometry, not pixels) as a fallback, plus static test images cycled through the asset catalog to develop and demo the ML pipeline while awaiting a future frame-access API.</p>
+            </div>
+            <div class="challenge-card">
+              <h5>Generic Segmentation Wasn't Enough</h5>
+              <p>Apple's built-in VNGenerateForegroundInstanceMaskRequest segments any foreground object — it cannot tell a KUKA arm apart from other lab equipment, and offered no class labels or confidence scores.</p>
+              <p class="fix"><b>Fix —</b> trained a custom Roboflow instance-segmentation model on labeled KUKA images, called via the Roboflow Serverless API every 1.5s, filtering results to the KUKA class at ≥ 50% confidence.</p>
+            </div>
+            <div class="challenge-card">
+              <h5>One Codebase, Two Interaction Models</h5>
+              <p>visionOS uses gaze + pinch with mesh-entity collision; iPad has no gaze input and must raycast from a 2D tap into the 3D world. Early attempts duplicated app logic per platform.</p>
+              <p class="fix"><b>Fix —</b> kept ARKit session setup and gesture handling platform-specific, but shared all RealityKit entity, material, and InfluxDB telemetry code unchanged across both targets.</p>
+            </div>
+            <div class="challenge-card">
+              <h5>Flickering &amp; Camera Freezes</h5>
+              <p>Early iOS prototype bounding boxes flickered because every detection shared the ID "Object," and later builds froze because Vision/Core ML work competed with the camera session on the same thread.</p>
+              <p class="fix"><b>Fix —</b> gave each detection a stable UUID (Identifiable), throttled inference to every 3–6 frames, capped zoom, and dropped capture resolution to 720p to keep the pipeline responsive.</p>
+            </div>
+          </div>
+
+          <div class="proj-footer">
+            <span class="status">Status — active, SERP 2026, iPad prototype verified on physical KUKA hardware</span>
+            <a href="#proof">View notebook &amp; poster ↓</a>
+          </div>
+        </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROOF OF WORK ================= -->
+  <section id="proof" class="section-frame">
+    <span class="crosshair tl"></span><span class="crosshair tr"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Documentation</div>
+        </div>
+        <div class="section-num">02 PROJECTS DOCUMENTED</div>
+      </div>
+
+      <div class="subhead" style="margin-top:0;">RobotSelector &mdash; SERP 2026</div>
+      <div class="proof-grid">
+        <div class="video-card reveal">
+          <div class="frame">
+            <video
+              controls
+              preload="metadata"
+              poster="assets/robotselector-poster.jpg"
+              playsinline>
+              <source src="assets/robotselector-demo.mp4" type="video/mp4">
+              Your browser doesn't support embedded video playback.
+            </video>
+          </div>
+          <div class="video-cap">
+            <h4>iPad prototype, running on live hardware</h4>
+            <p>
+              Screen recording of RobotSelector on a physical iPad, raycasting onto a real KUKA
+              arm and pulling live telemetry through the floating overlay.
+            </p>
+            <div class="video-tags">
+              <span>ARKit</span>
+              <span>RealityKit</span>
+              <span>InfluxDB</span>
+              <span>Raycast selection</span>
+            </div>
+          </div>
+          <div class="pixel-scene pixel-kuka">
+            <svg viewBox="0 0 64 40" aria-hidden="true">
+              <rect x="4" y="34" width="56" height="1.5" fill="var(--paper-line)"/>
+              <rect x="44" y="30" width="8" height="6" fill="none" stroke="var(--gold-dark)" stroke-width="0.6" stroke-dasharray="1.5,1.2"/>
+              <rect class="kuka-box" x="6" y="30" width="8" height="6" fill="var(--gold-dark)"/>
+              <rect x="24" y="33" width="16" height="4" fill="var(--blue-deep)"/>
+              <g class="arm1">
+                <rect x="30.5" y="19" width="3" height="14" fill="var(--blue-mid)"/>
+                <g class="arm2">
+                  <rect x="30.5" y="7" width="3" height="12" fill="var(--blue-mid)"/>
+                  <rect class="prong-l" x="28" y="3" width="2" height="5" fill="var(--gold)"/>
+                  <rect class="prong-r" x="34" y="3" width="2" height="5" fill="var(--gold)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="pixel-stats">
+              <div class="pixel-stat"><span class="pixel-stat-k">CYCLE</span><span class="pixel-stat-v" id="kukaCycle">6.0s</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">PARTS</span><span class="pixel-stat-v" id="kukaParts">0</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">CONF.</span><span class="pixel-stat-v" id="kukaConf">99%</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">STATUS</span><span class="pixel-stat-v" id="kukaStatus">OK</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-copy">
+          <p class="reveal">
+            Everything on this site is backed by a real engineering notebook and a real
+            deliverable. The samples below are pulled directly from the 44-page notebook I kept
+            while building RobotSelector, and from the SERP research poster the project was
+            presented on — full files are one click away if you want to read the whole thing.
+          </p>
+
+          <div class="doc-block reveal">
+            <h4>Engineering Notebook — Sample Pages</h4>
+            <div class="gallery">
+              <button type="button" data-full="assets/notebook-cover.jpg" aria-label="Open notebook cover page">
+                <img src="assets/notebook-cover.jpg" alt="Engineering notebook cover page" loading="lazy">
+              </button>
+              <button type="button" data-full="assets/notebook-platform-comparison.jpg" aria-label="Open visionOS vs iPad platform comparison page">
+                <img src="assets/notebook-platform-comparison.jpg" alt="visionOS vs iPad platform comparison table" loading="lazy">
+              </button>
+              <button type="button" data-full="assets/notebook-simulator-testing.jpg" aria-label="Open visionOS simulator testing page">
+                <img src="assets/notebook-simulator-testing.jpg" alt="visionOS Simulator testing notes and screenshot" loading="lazy">
+              </button>
+              <button type="button" data-full="assets/notebook-roboflow-pipeline.jpg" aria-label="Open Roboflow inference pipeline page">
+                <img src="assets/notebook-roboflow-pipeline.jpg" alt="Roboflow inference pipeline notes" loading="lazy">
+              </button>
+              <button type="button" data-full="assets/notebook-kuka-hardware.jpg" aria-label="Open physical KUKA hardware testing page">
+                <img src="assets/notebook-kuka-hardware.jpg" alt="Testing on physical KUKA hardware" loading="lazy">
+              </button>
+            </div>
+            <div class="doc-links">
+              <a href="assets/robotselector-notebook.pdf" target="_blank" rel="noopener">↓ Full notebook (PDF, 44 pages)</a>
+            </div>
+          </div>
+
+          <div class="doc-block reveal" style="margin-top:36px;">
+            <h4>SERP Research Poster</h4>
+            <button type="button" class="poster-preview" data-full="assets/serp-poster.jpg" aria-label="Open full research poster">
+              <img src="assets/serp-poster.jpg" alt="SERP research poster — Simplifying Data Acquisition in Production" loading="lazy">
+            </button>
+            <div class="doc-links">
+              <a href="assets/serp-poster.pdf" target="_blank" rel="noopener">↓ Poster (PDF)</a>
+              <a href="assets/serp-poster.pptx" target="_blank" rel="noopener">↓ Poster (PPTX)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead" style="margin-top:56px;">Destructive Pinion Testing &mdash; Baja SAE</div>
+      <div class="proof-grid">
+        <div class="video-card reveal">
+          <div class="frame">
+            <video
+              controls
+              preload="metadata"
+              poster="assets/pinion-failure-moment.jpg"
+              playsinline>
+              <source src="assets/pinion-destructive-test.mp4" type="video/mp4">
+              Your browser doesn't support embedded video playback.
+            </video>
+          </div>
+          <div class="video-cap">
+            <h4>Reduced-width pinion, loaded to failure</h4>
+            <p>
+              Static load test on the 0.1&ndash;0.15" face-width pinion, filmed in the Baja shop
+              &mdash; load climbs on the digital readout until the tooth fails and the pinion pops
+              out of mesh.
+            </p>
+            <div class="video-tags">
+              <span>Static Load Test</span>
+              <span>SolidWorks Rig</span>
+              <span>Baja SAE Drivetrain</span>
+            </div>
+          </div>
+          <div class="pixel-scene pixel-baja">
+            <svg viewBox="0 0 240 225" aria-hidden="true">
+              <path class="track-outline" d="M 34,15 L 90,15 L 105,30 L 120,15 L 190,15 A 30,30 0 0 1 220,45 L 220,90 L 200,100 L 220,110 L 220,143 A 12,12 0 0 1 208,155 L 165,155 A 20,20 0 0 1 155,175 L 145,195 A 18,18 0 1 1 109,195 L 99,175 A 20,20 0 0 1 89,155 L 44,155 A 24,24 0 0 1 20,131 L 20,29 A 14,14 0 0 1 34,15 Z" fill="none" stroke="var(--blue-deep)" stroke-width="3"/>
+              <g class="start-finish">
+                <rect x="55" y="12.5" width="3" height="3" fill="var(--ink)"/>
+                <rect x="58" y="12.5" width="3" height="3" fill="var(--paper)"/>
+                <rect x="55" y="15.5" width="3" height="3" fill="var(--paper)"/>
+                <rect x="58" y="15.5" width="3" height="3" fill="var(--ink)"/>
+              </g>
+              <path d="M 99,30 L 111,30 L 105,18 Z" fill="var(--racing)"/>
+              <path d="M 195,100 L 205,100 L 200,88 Z" fill="var(--racing)"/>
+              <g class="corner-marker" transform="translate(105,7)">
+                <circle r="7" fill="var(--blue-deep)"/>
+                <text x="0" y="3" text-anchor="middle" font-size="8" fill="var(--white)">1</text>
+              </g>
+              <g class="corner-marker" transform="translate(231,45)">
+                <circle r="7" fill="var(--blue-deep)"/>
+                <text x="0" y="3" text-anchor="middle" font-size="8" fill="var(--white)">2</text>
+              </g>
+              <g class="corner-marker" transform="translate(200,113)">
+                <circle r="7" fill="var(--blue-deep)"/>
+                <text x="0" y="3" text-anchor="middle" font-size="8" fill="var(--white)">3</text>
+              </g>
+              <g class="corner-marker" transform="translate(127,213)">
+                <circle r="7" fill="var(--blue-deep)"/>
+                <text x="0" y="3" text-anchor="middle" font-size="8" fill="var(--white)">4</text>
+              </g>
+              <g class="corner-marker" transform="translate(9,131)">
+                <circle r="7" fill="var(--blue-deep)"/>
+                <text x="0" y="3" text-anchor="middle" font-size="8" fill="var(--white)">5</text>
+              </g>
+              <g class="track-car">
+                <g class="car-body">
+                  <rect x="-6" y="-4" width="12" height="8" rx="2" fill="#141414"/>
+                  <rect x="-3.5" y="-1.5" width="7" height="3" fill="var(--gold)"/>
+                </g>
+              </g>
+            </svg>
+            <div class="pixel-stats">
+              <div class="pixel-stat"><span class="pixel-stat-k">LAP</span><span class="pixel-stat-v" id="bajaLap">1 / &infin;</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">POS</span><span class="pixel-stat-v">P1</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">SPEED</span><span class="pixel-stat-v" id="bajaSpeed">18 mph</span></div>
+            </div>
+            <div class="pixel-stats">
+              <div class="pixel-stat"><span class="pixel-stat-k">LAP TIME</span><span class="pixel-stat-v" id="bajaLapTime">&mdash;</span><span class="pixel-stat-delta" id="bajaLapDelta">&nbsp;</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">SEC 1</span><span class="pixel-stat-v" id="bajaSec1">&mdash;</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">SEC 2</span><span class="pixel-stat-v" id="bajaSec2">&mdash;</span></div>
+              <div class="pixel-stat"><span class="pixel-stat-k">SEC 3</span><span class="pixel-stat-v" id="bajaSec3">&mdash;</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-copy">
+          <p class="reveal">
+            This test is the direct follow-up to the 0.5" baseline validation &mdash; reducing the
+            pinion face width on purpose to find the actual failure point instead of assuming one.
+          </p>
+
+          <button type="button" class="poster-preview reveal" data-full="assets/pinion-failure-moment.jpg" aria-label="Digital load readout at the moment the pinion tooth failed, in the Baja shop">
+            <img src="assets/pinion-failure-moment.jpg" alt="Digital load readout at the moment the pinion tooth failed, in the Baja shop">
+          </button>
+          <div class="plot-cap" style="margin-top:-8px; margin-bottom:16px;">Fig. &mdash; the in-person test, moments before failure: load climbing on the digital readout just before the tooth gave way. Click to zoom.</div>
+
+          <div class="doc-block reveal">
+            <h4>Pinion Torque Test Update #1</h4>
+            <p style="font-size:14.5px; color:var(--ink); margin-bottom:10px; line-height:1.6;">
+              Some solid early results. Ran initial validation at 0.5" face width (current car
+              setup, reduced from 0.65") &mdash; up to ~105 ft-lbs with no visible damage (no tooth
+              wear, chipping, or deformation). Calculator correlation looked solid at the baseline
+              condition.
+            </p>
+            <ul class="intro-list" style="margin-bottom:10px;">
+              <li>0.5" face width pinion held exactly as expected under static load</li>
+              <li>No signs of failure yet &mdash; good confidence check for the calculator and current design assumptions</li>
+              <li>Next step: 0.1&ndash;0.15" face width test, aiming to push to actual failure and get a real data point for model correlation</li>
+            </ul>
+            <p style="font-size:14.5px; color:var(--ink-soft); font-style:italic;">
+              Overall: baseline looked good &mdash; then it was just a matter of taking it to failure.
+            </p>
+          </div>
+
+          <div class="doc-block reveal">
+            <h4>Baseline vs. Destructive</h4>
+            <div class="ptable-wrap">
+              <table class="ptable">
+                <thead>
+                  <tr><th>Face Width</th><th>Load Applied</th><th>Outcome</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0.5" (current car)</td><td>~105 ft-lbs</td><td>No visible damage &mdash; baseline confirmed</td></tr>
+                  <tr><td>0.1&ndash;0.15" (reduced)</td><td>Loaded to failure</td><td>Tooth failure achieved &mdash; destructive data point</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STACK ================= -->
+  <section id="stack" class="section-frame">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Stack</div>
+        </div>
+        <div class="section-num">ENGINEERING + SOFTWARE</div>
+      </div>
+
+      <div class="stack-cats">
+        <div class="stack-cat reveal">
+          <h4>Mechanical / Analysis</h4>
+          <div class="stack-icon-grid">
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.1854 8.0254c1.064.192 1.9321.34 2.1311.79.223.51-.936.541-1.52.552-2.7992.054-4.4862.11-4.5712 1.061-.11 1.2241 1.196 2.4572 2.486 4.1852 1.1781 1.577 2.5172 3.1351 2.1322 4.5862-.482 1.809-2.6991 2.192-4.8102 2.192-2.0211.001-3.9382-.323-4.7432-.482-1.002-.199-.852-.694-.585-.853.298-.178 2.002-.182 3.187-.252.9751-.058 3.8052-.056 4.2463-.781.54-.889-.783-2.4081-2.0001-4.0002-1.519-1.984-3.1862-4.0341-2.3031-5.5322 1.14-1.936 4.4842-1.803 6.3502-1.466m-13.6905 2.95c1.772-.104 3.9261.206 5.1342 1.1301a2.172 2.172 0 01.78 2.2771c-.698 2.7521-3.3041 6.0833-9.0933 8.6434-1.8411.813-3.2892 1.125-3.5932.906-.326-.234.624-2.052.909-2.6541.9251-1.952 2.0791-3.8532 3.2052-5.5952.414-.64 1.055-1.7521 1.634-1.6621.519.08-.089 1.26-.488 2.011-.672 1.2601-2.523 4.7603-1.912 4.9693 1.35.462 7.6803-4.3542 6.7462-7.0363-.432-1.245-3.1801-1.363-4.9122-1.363-.787 0-2.508.186-2.603-.417-.102-.5561 2.613-1.1161 4.192-1.2101M11.8672.013c2.068-.098 4.5141.342 4.9702 1.8021.747 2.3901-3.0402 5.8772-6.3383 7.5873-.809.42-1.3.536-1.504.507-.195-.027-.225-.221-.162-.355.118-.252.65-.764 1.361-1.322 3.7151-2.9001 4.9232-5.0282 4.2212-5.8903-.45-.552-2.3321-.937-4.2872-.937-.53 0-1.925.123-2.068-.367C7.942.634 9.814.108 11.866.012"/></svg>
+              <span>SolidWorks</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M1.478 10.016c.24 0 .59.046 1.046.14v.726a2.465 2.465 0 0 0-.946-.213c-.41 0-.615.118-.615.354 0 .088.041.16.124.216.069.045.258.14.568.286.446.208.743.388.89.541.176.182.264.417.264.705 0 .415-.172.73-.516.949-.279.176-.64.264-1.085.264-.375 0-.753-.046-1.133-.139v-.755c.41.135.774.203 1.09.203.437 0 .655-.121.655-.362a.302.302 0 0 0-.095-.227c-.065-.065-.232-.155-.5-.27-.481-.208-.795-.384-.94-.53a.999.999 0 0 1-.284-.73c0-.377.137-.666.413-.864.272-.196.626-.294 1.064-.294zm21.19 0c.246 0 .565.04.956.123l.09.016v.727a2.471 2.471 0 0 0-.948-.213c-.409 0-.612.118-.612.354 0 .088.04.16.123.216.066.043.256.139.57.286.443.208.74.388.889.541.176.182.264.417.264.705 0 .415-.172.73-.514.949-.28.176-.643.264-1.087.264-.376 0-.754-.046-1.134-.139v-.755c.407.135.77.203 1.09.203.437 0 .655-.121.655-.362 0-.09-.03-.166-.092-.227-.066-.065-.233-.155-.503-.27-.48-.206-.793-.382-.94-.53a.997.997 0 0 1-.284-.732c0-.376.137-.664.413-.862.272-.196.627-.294 1.064-.294zm-12.674.066l.92 2.444.942-2.444h1.257v3.825h-.968v-2.708l-1.072 2.747h-.632l-1.052-2.747v2.708H8.67v-3.825zm-5.587 0v3.825H3.386v-3.825zm3.554 0v.692H6.327v.864H7.75v.63H6.327v.908h1.677v.73h-2.66v-3.824zm8.707 0v.692h-1.634v.864h1.422v.63h-1.422v.908h1.677v.73H14.05v-3.824zm1.898 0l1.255 2.56v-2.56h.719v3.825h-1.15l-1.288-2.595v2.595h-.72v-3.825z"/></svg>
+              <span>SolidEdge</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="m.129 20.202 14.7-9.136h7.625c.235 0 .445.188.445.445 0 .21-.092.305-.21.375l-7.222 4.323c-.47.283-.633.845-.633 1.265l-.008 2.725H24V4.362a.561.561 0 0 0-.585-.562h-8.752L0 12.893V20.2h.129z"/></svg>
+              <span>Fusion 360</span>
+            </div>
+            <div class="stack-icon-tile stack-icon-tile-plain">
+              <span class="stack-icon-tile-mono">Onshape</span>
+            </div>
+            <div class="stack-icon-tile learning">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.0424 10.089l-.993 2.4233-.9932-2.4233h-1.227l1.6066 3.921-.7039 1.7179h1.227l2.3104-5.639zm4.667 2.1272c-.1936-.1936-.5004-.3377-.9209-.4332l-.6984-.1599c-.1678-.0447-.2858-.0923-.3531-.143-.0673-.0506-.101-.1207-.101-.2101 0-.1232.0562-.2186.1683-.2859.112-.0673.2664-.101.4628-.101.426 0 .858.1513 1.2954.4542l.3362-.841c-.2241-.1627-.4767-.2886-.757-.3784a2.8304 2.8304 0 0 0-.8663-.1347c-.3476 0-.6576.0562-.9292.1683-.2724.112-.4826.2665-.631.4624-.1485.1964-.223.4237-.223.6814 0 .3254.0939.582.282.7696.1876.188.4806.3267.8789.4165l.673.1517c.2075.0447.3492.0954.4248.1512.076.0562.1136.1346.1136.2356 0 .1124-.0546.2007-.1639.2648-.1092.0645-.262.0966-.4584.0966-.2748 0-.5468-.042-.816-.1259-.2692-.0843-.5163-.2019-.7403-.3531l-.3366.8745c.23.1628.5032.2875.8204.3746.3167.0867.6655.1302 1.0471.1302.555 0 .991-.1136 1.3081-.3408.3167-.2273.4751-.5397.4751-.938-.0008-.331-.0974-.593-.2906-.7866zm-9.3815-.4332l-.698-.1599c-.1682-.0447-.2862-.0923-.3535-.143-.0669-.0506-.1006-.1207-.1006-.2101 0-.1232.0558-.2186.168-.2859.112-.0673.2664-.101.4627-.101.426 0 .858.1513 1.2955.4542l.3365-.841c-.2245-.1627-.4767-.2886-.757-.3784a2.8323 2.8323 0 0 0-.8663-.1347c-.348 0-.6576.0562-.9296.1683-.272.112-.4822.2665-.6306.4624-.1489.1964-.223.4237-.223.6814 0 .3254.0943.582.282.7696.1876.188.481.3267.8793.4165l.673.1517c.2075.0447.3488.0954.4248.1512.0756.0562.1137.1346.1137.2356 0 .1124-.0546.2007-.164.2648-.1092.0645-.2624.0966-.4584.0966-.2748 0-.5468-.042-.816-.1259-.2688-.0843-.5159-.2019-.7403-.3531l-.3362.8745c.2297.1628.5032.2875.82.3746.3167.0867.6659.1302 1.0471.1302.5551 0 .991-.1136 1.3081-.3408.3168-.2273.4751-.5397.4751-.938 0-.3305-.0966-.593-.2902-.7862-.1944-.194-.5012-.3381-.922-.4336zM9.823 9.9828c-.2918 0-.5539.059-.7863.1766-.2328.1176-.422.2886-.5677.5131v-.5887H7.2325v4.1301h1.27v-2.3133c0-.2803.08-.5048.24-.673.1595-.1683.3713-.2526.635-.2526.219 0 .3797.0645.4838.1936.1037.129.1556.3337.1556.614v2.431h1.27v-2.49c0-.5831-.1207-1.019-.3618-1.308-.2415-.2882-.6089-.4328-1.1022-.4328zM4.4334 8.4594l-.8176 1.9954 1.5381 3.7544h1.7262zm-.3726-.1873H2.4325L0 14.2091h1.6284z"/></svg>
+              <span>ANSYS Workbench</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.323 16.25C3.13 15.354 1.64 14.31 0 13.12l5.814-2.237 2.386 1.79c-1.79 2.086-2.982 2.831-3.877 3.577zm15.952-6.261c-.447-1.193-.745-2.385-1.193-3.578-.447-1.343-.894-2.535-1.64-3.579-.299-.447-.895-1.49-1.64-1.49-.15 0-.299.148-.448.148-.447.15-1.043 1.043-1.193 1.64-.447.745-1.342 1.938-1.938 2.683-.149.299-.447.597-.596.746-.447.298-.894.745-1.491 1.043-.15 0-.298.149-.447.149-.447 0-.745.298-1.043.447-.447.447-.894 1.043-1.342 1.49 0 .15-.15.299-.298.448l2.236 1.64c1.64-1.938 3.578-3.876 4.92-7.603 0 0-.448 4.026-4.026 8.349-2.236 2.534-4.025 3.876-4.324 4.174 0 0 .597-.149 1.194.15 1.193.446 1.789 2.087 2.236 3.279.298.894.745 1.64 1.043 2.534 1.193-.298 1.938-.745 2.683-1.491.745-.746 1.491-1.64 2.236-2.385 1.342-1.64 2.982-3.728 5.069-2.684.298.15.745.447.894.596.447.298.745.596 1.193 1.043.745.597 1.043 1.044 1.64 1.343-1.491-2.982-2.534-5.964-3.727-9.094z"/></svg>
+              <span>MATLAB</span>
+            </div>
+            <div class="stack-icon-tile stack-icon-tile-plain">
+              <span class="stack-icon-tile-mono">Thermal FEA</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-cat reveal">
+          <h4>Software / AR-ML</h4>
+          <div class="stack-icon-grid">
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"/></svg>
+              <span>Swift</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <span>SwiftUI</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <span>RealityKit</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <span>ARKit</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0m.512 3.6a9.6 9.6 0 0 1 2.594.39c1.764.52 3.511 1.747 3.823 3.68.066.41.065.829.007 1.24-.208 1.466-1.09 2.777-2.09 3.83-1.063 1.122-2.417 1.854-3.54 2.898-.657.611-.925 1.36-.132 1.995 1.084.553 1.986.266 2.97-.332.582-.353 1.08-.823 1.511-1.345.219-.264.422-.542.617-.825.164-.24.317-.517.537-.716a.8.8 0 0 1 .502-.267.69.69 0 0 1 .7.406c.118.28.013.64-.113.9-.652 1.346-1.368 2.25-1.867 2.78-1.486 1.653-3.809 2.736-5.955 1.846-1.234-.51-2.198-1.658-2.37-2.998-.32-2.502 2.588-3.95 4.12-5.368.937-.868 1.965-2.203 1.486-3.562-.459-1.302-1.988-1.868-3.246-2-1.24-.128-2.5.128-3.624.654-.882.412-1.625 1.038-2.32 1.711-.23.223-.45.46-.688.673-.206.184-.453.352-.732.39-.417.056-.813-.248-.76-.688.086-.712.592-1.332 1.036-1.862q.412-.493.884-.928a9.3 9.3 0 0 1 2.397-1.6 9.9 9.9 0 0 1 4.253-.901m-2.22 5.264c1.558-.055 1.92 1.034.882 1.843-1.763 1.372-3.997 2.745-4.224 4.95-.092.887.352 2.293.89 3.24.04.07.061.153.058.24-.01.231-.19.42-.428.409-.162-.008-.311-.09-.45-.176-.639-.395-1.238-.89-1.705-1.481a5 5 0 0 1-.665-1.116 4.6 4.6 0 0 1-.323-1.196 4.6 4.6 0 0 1 .011-1.238q.045-.315.128-.62c.673-2.49 3.377-4.564 5.498-4.828q.172-.021.328-.027"/></svg>
+              <span>Roboflow</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M23.778 14.482l-2.287-9.959c-.13-.545-.624-1.09-1.169-1.248L9.87.051C9.74 0 9.584 0 9.426 0c-.443 0-.909.18-1.222.443L.716 7.412C.3 7.776.092 8.504.222 9.024l2.445 10.662c.13.545.624 1.092 1.169 1.248l9.775 3.015c.13.051.285.051.443.051.443 0 .91-.18 1.223-.443l8.007-7.435c.418-.39.624-1.092.494-1.64zM10.962 2.417l7.175 2.21c.285.08.285.21 0 .286l-3.77.858c-.285.08-.674-.05-.883-.26l-2.626-2.834c-.235-.232-.184-.336.104-.26zm4.47 12.872c.079.286-.105.444-.39.365l-7.748-2.392c-.285-.079-.338-.313-.13-.52l5.93-5.514c.209-.209.443-.13.52.156zM2.667 8.267l6.293-5.85c.21-.209.545-.18.754.025L12.86 5.85c.209.21.18.545-.026.754l-6.293 5.85c-.21.21-.545.181-.754-.025L2.64 9.024a.536.536 0 01.026-.757zm1.536 9.284L2.54 10.244c-.08-.285.05-.34.234-.13L5.4 12.949c.209.209.285.624.209.909L4.462 17.55c-.079.285-.208.285-.26 0zm9.202 4.264l-8.217-2.522a.547.547 0 01-.364-.675l1.378-4.421a.547.547 0 01.675-.365l8.216 2.522c.285.079.443.39.364.675L14.08 21.45a.553.553 0 01-.674.365zm7.279-5.98L15.2 20.93c-.209.209-.31.13-.234-.155l1.144-3.694c.079-.285.39-.573.674-.624l3.77-.858c.288-.076.339.054.13.234zm.598-1.09l-4.523 1.039a.534.534 0 01-.65-.39l-1.922-8.372a.534.534 0 01.39-.65L19.1 5.335a.534.534 0 01.649.39l1.923 8.371c.079.31-.102.596-.39.65Z"/></svg>
+              <span>InfluxDB</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-cat reveal">
+          <h4>Programming / Systems</h4>
+          <div class="stack-icon-grid">
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>
+              <span>Python</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
+              <span>JavaScript</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg>
+              <span>C++</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg>
+              <span>C#</span>
+            </div>
+            <div class="stack-icon-tile">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg>
+              <span>Linux</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coming reveal" style="margin-top:44px;">
+        <span>▣</span>
+        <span><b>More projects coming —</b> this list grows as new Baja and research work wraps up.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="section-frame">
+    <span class="crosshair tl"></span><span class="crosshair tr"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Skills</div>
+        </div>
+        <div class="section-num">ENGINEERING + LEADERSHIP</div>
+      </div>
+
+      <div class="stack-wrap reveal">
+        <span class="chip">Robotics</span>
+        <span class="chip">Propulsion Systems</span>
+        <span class="chip">Machine Learning Algorithms</span>
+        <span class="chip">Program Analysis</span>
+        <span class="chip">3D Printing</span>
+        <span class="chip">Technology Implementation</span>
+        <span class="chip">Laboratory Equipment &amp; Technique</span>
+        <span class="chip gold">Public Speaking</span>
+        <span class="chip gold">Hands-on STEM Training</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER / TITLE BLOCK ================= -->
+<footer id="contact" class="section-frame">
+  <div class="wrap">
+    <div class="eyebrow" style="margin-bottom:16px;">Contact</div>
+    <div class="title-block reveal">
+      <div class="tb-top cols-4">
+        <div class="tb-cell">
+          <div class="tb-label">Name</div>
+          <div class="tb-value">Yuvraj Singh</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label">Email</div>
+          <div class="tb-value"><a href="mailto:ysingh0227@gmail.com">ysingh0227@gmail.com</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label">Phone</div>
+          <div class="tb-value"><a href="tel:+15164500722">516-450-0722</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-label">LinkedIn</div>
+          <div class="tb-value"><a href="https://www.linkedin.com/in/yuvraj-singh-593522331/" target="_blank" rel="noopener">Connect ↗</a></div>
+        </div>
+      </div>
+      <div class="tb-bottom">
+        <span>SHEET 01 OF 01 — REV A — PURDUE UNIVERSITY</span>
+        <a class="to-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕ Close</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // lightbox for notebook / poster thumbnails
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('[data-full]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      lightboxImg.src = el.getAttribute('data-full');
+      lightboxImg.alt = el.getAttribute('aria-label') || '';
+      lightbox.classList.add('open');
+    });
+  });
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightboxImg.src = '';
+  }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+</script>
+
+<script>
+  // project accordions
+  document.querySelectorAll('.project-card').forEach(card=>{
+    const head = card.querySelector('.project-head');
+    head.addEventListener('click', ()=>{
+      const open = card.classList.toggle('open');
+      head.setAttribute('aria-expanded', String(open));
+    });
+  });
+</script>
+
+<script>
+  // cycling hero tagline
+  const taglines = [
+    "Self-Made Car Nerd",
+    "Steve Main",
+    "Thinks He's Spider-Man",
+    "Knicks in 5",
+    "Alleged Engineer",
+    "SolidWorks Goon",
+    "Fusion360 Enjoyer",
+    "IE + Management @ Purdue",
+    "SAP @ Purdue",
+  ];
+  const taglineEl = document.getElementById('taglineText');
+  if(taglineEl){
+    let taglineIndex = 0;
+    setInterval(()=>{
+      taglineEl.classList.add('swap');
+      setTimeout(()=>{
+        taglineIndex = (taglineIndex + 1) % taglines.length;
+        taglineEl.textContent = taglines[taglineIndex];
+        taglineEl.classList.remove('swap');
+      }, 300);
+    }, 2600);
+  }
+</script>
+
+<script>
+  // pixel-scene telemetry (for fun, not real data)
+  (function(){
+    // same breakpoints as the trackLap @keyframes — slower rate = tighter corners
+    const bajaSegments = [
+      {t:0,d:0},{t:10,d:6},{t:20,d:24},{t:30,d:29},{t:40,d:46},
+      {t:50,d:52},{t:60,d:67},{t:70,d:74},{t:80,d:79},{t:90,d:95},{t:100,d:100}
+    ];
+    function rateAt(tPct){
+      for(let i=0;i<bajaSegments.length-1;i++){
+        const a=bajaSegments[i], b=bajaSegments[i+1];
+        if(tPct>=a.t && tPct<=b.t) return (b.d-a.d)/(b.t-a.t);
+      }
+      return 1;
+    }
+    const lapMs = 9000;
+    const bajaStart = performance.now();
+    let lastLap = 0;
+    let prevLapTime = null;
+    const speedEl = document.getElementById('bajaSpeed');
+    const lapEl = document.getElementById('bajaLap');
+    const lapTimeEl = document.getElementById('bajaLapTime');
+    const lapDeltaEl = document.getElementById('bajaLapDelta');
+    const secEls = [document.getElementById('bajaSec1'), document.getElementById('bajaSec2'), document.getElementById('bajaSec3')];
+
+    function newLap(lapNum){
+      const lapTime = 8.3 + Math.random()*1.4;
+      if(lapTimeEl) lapTimeEl.textContent = lapTime.toFixed(2) + 's';
+      if(lapDeltaEl){
+        if(prevLapTime !== null){
+          const delta = lapTime - prevLapTime;
+          lapDeltaEl.textContent = (delta<0?'':'+') + delta.toFixed(2) + 's';
+          lapDeltaEl.style.color = delta<0 ? 'var(--gold-dark)' : 'var(--racing)';
+        }
+      }
+      prevLapTime = lapTime;
+      secEls.forEach(el=>{
+        if(!el) return;
+        const delta = (Math.random()-0.55)*0.3;
+        el.textContent = (delta<0?'':'+') + delta.toFixed(2);
+        el.style.color = delta<0 ? 'var(--gold-dark)' : 'var(--racing)';
+      });
+      if(lapEl) lapEl.textContent = lapNum + ' / ∞';
+    }
+
+    function tickBaja(){
+      if(speedEl){
+        const elapsed = performance.now() - bajaStart;
+        const tPct = (elapsed % lapMs) / lapMs * 100;
+        const speed = Math.round(16 + rateAt(tPct)*11);
+        speedEl.textContent = speed + ' mph';
+        const currentLap = Math.floor(elapsed/lapMs) + 1;
+        if(currentLap > lastLap){
+          lastLap = currentLap;
+          newLap(currentLap);
+        }
+      }
+      requestAnimationFrame(tickBaja);
+    }
+    if(speedEl) requestAnimationFrame(tickBaja);
+
+    // KUKA cycle timer + parts counter
+    const kukaCycleMs = 6000;
+    const kukaStart = performance.now();
+    let kukaLastCycle = 0;
+    const cycleEl = document.getElementById('kukaCycle');
+    const partsEl = document.getElementById('kukaParts');
+    const confEl = document.getElementById('kukaConf');
+
+    function tickKuka(){
+      if(cycleEl){
+        const elapsed = performance.now() - kukaStart;
+        const remaining = Math.max(0, (kukaCycleMs - (elapsed % kukaCycleMs))/1000);
+        cycleEl.textContent = remaining.toFixed(1) + 's';
+        const currentCycle = Math.floor(elapsed/kukaCycleMs);
+        if(currentCycle > kukaLastCycle){
+          kukaLastCycle = currentCycle;
+          if(partsEl) partsEl.textContent = String(currentCycle);
+          if(confEl) confEl.textContent = (97 + Math.round(Math.random()*2)) + '%';
+        }
+      }
+      requestAnimationFrame(tickKuka);
+    }
+    if(cycleEl) requestAnimationFrame(tickKuka);
+  })();
+</script>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.15});
+    els.forEach(el=>io.observe(el));
+  } else {
+    els.forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
